@@ -1,0 +1,51 @@
+{{define "content"}}
+<section class="wrap hero">
+  <div>
+    <h1>{{if .Sample}}Пример отчёта{{else}}Отчёт о проверке{{end}}</h1>
+    <p class="sub">{{.A.Summary}}</p>
+    {{if .Sample}}
+    <p class="meta">Это вымышленный ПК с типичными проблемами. <a href="/">Запусти проверку</a>, чтобы увидеть отчёт своего компьютера.</p>
+    {{else}}
+    <p class="meta">Проверка от {{date .Created}}. Отчёт доступен по ссылке до {{date .Expires}}, потом удаляется.</p>
+    {{end}}
+    <div class="share">
+      <label for="share-url">Ссылка на отчёт</label>
+      <div class="oneliner"><input id="share-url" value="{{.URL}}" readonly><button class="btn primary" type="button" data-copy="#share-url">Копировать</button></div>
+      <div class="row">
+        <button class="btn" type="button" data-copy="#plain">Скопировать текстом</button>
+        {{if not .Sample}}<a class="btn" href="/r/{{.ID}}/report.json" download>Скачать JSON</a>{{end}}
+        <a class="btn" href="/">Новая проверка</a>
+      </div>
+      <textarea id="plain" hidden readonly>{{.Plain}}</textarea>
+    </div>
+  </div>
+  {{template "scorecard" .Card}}
+</section>
+
+<section class="band" id="findings">
+  <div class="wrap">
+    <div class="rhead">
+      <h2>Что исправить</h2>
+      <p class="meta">Найдено: {{len .A.Findings}}.{{if .A.Findings}} Начни сверху — там самое важное.{{end}}</p>
+    </div>
+    {{range $i, $f := .A.Findings}}{{template "finding" (item $f (eq $i 0))}}{{else}}
+    <p class="none">Проблем не найдено — ПК настроен хорошо.</p>
+    {{end}}
+    <div class="cols">
+      <div>
+        <h3>В порядке</h3>
+        <ul class="ok">
+          {{range .A.Passed}}<li>{{.Title}}{{with .Detail}}<small>{{.}}</small>{{end}}</li>{{else}}<li>—</li>{{end}}
+        </ul>
+        {{with .A.Notes}}<ul class="notes">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+      <div>
+        <h3>Характеристики</h3>
+        <table class="specs"><tbody>
+          {{range .A.Specs}}<tr><th scope="row">{{.Name}}</th><td>{{.Value}}</td></tr>{{end}}
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

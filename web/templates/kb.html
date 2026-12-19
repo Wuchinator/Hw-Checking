@@ -1,0 +1,33 @@
+{{define "content"}}
+<section class="wrap page">
+  <h1>База знаний</h1>
+  <p class="sub">Каждая проверка — отдельная статья: что не так, сколько это стоит в производительности и как исправить.</p>
+  <ul class="articles">
+    {{range .Articles}}
+    <li><a href="/kb/{{.Slug}}"><b>{{.Title}}</b>{{with index .Paragraphs 0}}<span>{{md .}}</span>{{end}}</a></li>
+    {{end}}
+  </ul>
+
+  <h2 id="bios">Где включается профиль памяти</h2>
+  <p class="meta">Пути в расширенном режиме BIOS. Названия могут немного отличаться в зависимости от модели и версии прошивки.</p>
+  <div class="scroll">
+    <table class="bios">
+      <thead><tr><th>Плата</th><th>Вход в BIOS</th><th>Intel (XMP)</th><th>AMD AM4 (DDR4)</th><th>AMD AM5 (DDR5, EXPO)</th></tr></thead>
+      <tbody>
+        {{range .Guides}}
+        <tr><td><b>{{.Name}}</b></td><td>{{.EnterKey}}, расширенный режим — {{.AdvancedKey}}</td><td>{{.Intel.Path}}</td><td>{{.AM4.Path}}</td><td>{{.AM5.Path}}</td></tr>
+        {{end}}
+        <tr><td><b>Готовые ПК</b></td><td>F2, F10 или Del</td><td colspan="3">У Dell, HP, Lenovo и других готовых ПК пункта XMP часто нет вовсе. Ищи «Memory Profile» или «XMP» в разделе Performance.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Что будет дальше</h2>
+  <div class="road">
+    <div><b>Стресс-тест</b><span>10 минут нагрузки с графиками частот, температур и троттлинга.</span></div>
+    <div><b>Сравнение со сборками</b><span>Нормальные ли у тебя температуры и частоты для такой связки.</span></div>
+    <div><b>Советник по апгрейду</b><span>Что даст больше всего прироста за свои деньги с учётом узкого места.</span></div>
+    <div><b>История «до/после»</b><span>Было 2133, стало 3600 — видно, что изменилось после настройки.</span></div>
+  </div>
+</section>
+{{end}}

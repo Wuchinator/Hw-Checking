@@ -1,0 +1,18 @@
+{{define "content"}}
+<section class="wrap page article">
+  <div>
+    <p class="crumbs"><a href="/kb">База знаний</a></p>
+    <h1>{{.Article.Title}}</h1>
+    <div class="prose">
+      {{range .Article.Paragraphs}}<p>{{md .}}</p>{{end}}
+    </div>
+    <p class="row"><a class="btn primary" href="/">Проверить свой ПК</a><a class="btn" href="/kb#bios">Где в BIOS включается XMP</a></p>
+  </div>
+  <nav class="toc" aria-label="Все статьи">
+    <h2>Все статьи</h2>
+    <ul>
+      {{range .Articles}}<li><a href="/kb/{{.Slug}}"{{if eq .Slug $.Article.Slug}} aria-current="page"{{end}}>{{.Title}}</a></li>{{end}}
+    </ul>
+  </nav>
+</section>
+{{end}}

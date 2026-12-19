@@ -1,0 +1,16 @@
+{{define "finding"}}
+<article class="f {{.F.Severity}}">
+  <div class="sev">{{.F.Severity.Label}}</div>
+  <div>
+    <h3>{{.F.Title}}</h3>
+    <p class="imp">{{.F.Impact}}</p>
+    <details{{if .Open}} open{{end}}>
+      <summary>Как исправить</summary>
+      <p>{{md .F.Why}}</p>
+      <ol>{{range .F.Steps}}{{if .}}<li>{{md .}}</li>{{end}}{{end}}</ol>
+      {{with .F.Vendor}}<p class="vend">Шаги для {{.}}. Названия пунктов зависят от версии BIOS.</p>{{end}}
+      <a href="/kb/{{.F.Article}}">Подробнее в базе знаний</a>
+    </details>
+  </div>
+</article>
+{{end}}

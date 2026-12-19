@@ -1,0 +1,39 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Title}}{{.Title}} — {{end}}HardCheck</title>
+{{with .Description}}<meta name="description" content="{{.}}">{{end}}
+{{if .NoIndex}}<meta name="robots" content="noindex">{{end}}
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{asset "favicon.svg"}}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="{{asset "css/style.css"}}">
+<script src="{{asset "js/app.js"}}" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="/">Hard<b>Check</b></a>
+    <nav aria-label="Разделы">
+      <a href="/"{{if eq .Nav "check"}} aria-current="page"{{end}}>Проверка</a>
+      <a href="/sample"{{if eq .Nav "report"}} aria-current="page"{{end}}>Пример отчёта</a>
+      <a href="/kb"{{if eq .Nav "kb"}} aria-current="page"{{end}}>База знаний</a>
+      <a href="/privacy"{{if eq .Nav "privacy"}} aria-current="page"{{end}}>Что собираем</a>
+    </nav>
+  </div>
+</header>
+<main>
+{{template "content" .}}
+</main>
+<footer class="site">
+  <div class="wrap foot">
+    <p>HardCheck — проверка настроек ПК. Скрипт работает в Windows 10 и 11 и только читает данные.</p>
+    <p>Рекомендации справочные: изменения в BIOS ты делаешь на свой риск.</p>
+  </div>
+</footer>
+</body>
+</html>{{end}}

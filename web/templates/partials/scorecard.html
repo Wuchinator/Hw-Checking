@@ -1,0 +1,17 @@
+{{define "scorecard"}}
+<aside class="card" aria-label="Оценка">
+  <p class="tag">{{.Source}}</p>
+  <p class="score{{if .Bad}} bad{{end}}">{{.Score}}<small>/100</small></p>
+  <p class="verdict">{{.Verdict}}</p>
+  <p class="summary">{{.Summary}}</p>
+  <div class="bars">
+    {{range .Bars}}
+    <div class="{{.Class}}"><span>{{.Label}}</span><u><i class="w{{.Step}}"></i></u><b>{{.Count}}</b></div>
+    {{end}}
+  </div>
+  <ul class="top">
+    {{range .Top}}<li>{{if eq .Severity "critical"}}<b>!</b>{{end}}{{.Title}}</li>{{else}}<li>Проблем не найдено</li>{{end}}
+  </ul>
+  {{with .Link}}<a class="btn" href="{{.}}">{{$.LinkText}}</a>{{end}}
+</aside>
+{{end}}

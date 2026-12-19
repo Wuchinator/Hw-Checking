@@ -1,0 +1,53 @@
+{{define "content"}}
+<section class="wrap hero">
+  <div>
+    <h1>Найди, где твой ПК теряет производительность</h1>
+    <p class="sub">Проверка ищет то, что исправляется бесплатно: выключенный XMP, память в одном канале, монитор на 60 Гц вместо 144, видеокарту в слоте x4, старый микрокод Intel. И объясняет, что нажать в BIOS именно твоей платы.</p>
+    <ol class="steps">
+      <li>
+        <b>Открой PowerShell</b>
+        <span>Нажми Win+X и выбери «Терминал» или «Windows PowerShell». Права администратора не обязательны, но с ними скрипт проверит ещё и износ дисков.</span>
+      </li>
+      <li>
+        <b>Вставь команду и нажми Enter</b>
+        <span>Скрипт только читает данные о железе и ничего не меняет. Через 10–20 секунд отчёт откроется в браузере.</span>
+        <div class="oneliner"><code id="oneliner">{{.OneLiner}}</code><button class="btn primary" type="button" data-copy="#oneliner">Копировать</button></div>
+        <div class="row">
+          <a class="btn" href="/privacy#code">Посмотреть код скрипта</a>
+          {{with .AgentURL}}<a class="btn" href="{{.}}">Скачать hardcheck-agent.exe</a>{{end}}
+        </div>
+      </li>
+      <li>
+        <b>Или вставь отчёт вручную</b>
+        <span>Если отправка не прошла, скрипт копирует отчёт в буфер обмена и сохраняет файл hardcheck-report.json на рабочем столе. Нажми Ctrl+V в любом месте страницы или перетащи файл.</span>
+        <form id="submit-form" method="post" action="/reports" enctype="multipart/form-data">
+          <textarea id="paste" name="report" placeholder="Вставь отчёт сюда (Ctrl+V)" aria-label="Отчёт HardCheck">{{.Draft}}</textarea>
+          <div class="row">
+            <button class="btn primary" type="submit">Проверить</button>
+            <label class="btn" for="file">Выбрать файл</label>
+            <input id="file" name="file" type="file" accept=".json,.txt,application/json" hidden>
+          </div>
+          {{with .Error}}<p class="err" role="alert">{{.}}</p>{{end}}
+        </form>
+      </li>
+    </ol>
+  </div>
+  {{template "scorecard" .Card}}
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Что проверяется</h2>
+    <div class="checks">
+      <a href="/kb/xmp"><b>XMP / EXPO</b><span>Память на 2133 вместо 3600 — частота сверяется с маркировкой планки.</span></a>
+      <a href="/kb/slots"><b>Двухканальный режим</b><span>Обе планки в одном канале или одна планка вместо двух.</span></a>
+      <a href="/kb/monitor-hz"><b>Частота монитора</b><span>144 или 165 Гц, а Windows выставила 60.</span></a>
+      <a href="/kb/igpu-cable"><b>Кабель монитора</b><span>Подключён к материнке, а видеокарта простаивает.</span></a>
+      <a href="/kb/pcie"><b>Слот видеокарты</b><span>Режим x4 или x8 вместо x16.</span></a>
+      <a href="/kb/intel-ucode"><b>Микрокод Intel</b><span>Core 13 и 14 поколения: защита от деградации.</span></a>
+      <a href="/kb/am5-bios"><b>BIOS</b><span>Ранние прошивки AM5, устаревшие версии.</span></a>
+      <a href="/kb/ssd"><b>Диски и система</b><span>Windows на HDD, износ SSD, план «Экономия энергии», HVCI.</span></a>
+    </div>
+  </div>
+</section>
+{{end}}
