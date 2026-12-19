@@ -1,0 +1,253 @@
+openapi: 3.0.3
+info:
+  title: HardCheck API
+  version: "1.0"
+  description: |
+    API for submitting hardware reports collected by `collect.ps1` or the Windows agent
+    and reading the analysis. Reports are accessible by their random id only and expire
+    after the configured TTL.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/reports:
+    post:
+      summary: Submit a hardware report
+      operationId: createReport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Report"
+      responses:
+        "201":
+          description: Report stored and analyzed
+          headers:
+            Location:
+              description: URL of the report page
+              schema: { type: string, format: uri }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateReportResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "413":
+          $ref: "#/components/responses/Error"
+        "429":
+          description: Too many reports from this IP
+          headers:
+            Retry-After:
+              schema: { type: integer }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/v1/reports/{id}:
+    get:
+      summary: Get a report with its analysis
+      operationId: getReport
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[0-9A-Za-z]{6,32}$" }
+      responses:
+        "200":
+          description: Report and analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportResponse"
+        "404":
+          $ref: "#/components/responses/Error"
+  /healthz:
+    get:
+      summary: Liveness probe
+      responses:
+        "200":
+          description: ok
+          content:
+            text/plain:
+              schema: { type: string }
+components:
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    Report:
+      type: object
+      description: |
+        Output of collect.ps1. Unknown fields are ignored; numbers may also be sent as
+        strings, and arrays of one element as a single object. At least one of
+        cpu.name, gpus or ram.modules is required.
+      additionalProperties: true
+      properties:
+        v: { type: integer, example: 1 }
+        tool: { type: string, example: hardcheck-ps/1.1 }
+        created: { type: string, example: "2026-12-18 12:00" }
+        admin: { type: boolean }
+        system:
+          type: object
+          properties:
+            vendor: { type: string }
+            model: { type: string }
+            laptop: { type: boolean }
+        os:
+          type: object
+          properties:
+            name: { type: string }
+            build: { type: integer, example: 26100 }
+        cpu:
+          type: object
+          properties:
+            name: { type: string, example: "13th Gen Intel(R) Core(TM) i7-13700K" }
+            vendor: { type: string, example: GenuineIntel }
+            cores: { type: integer }
+            threads: { type: integer }
+            ucode: { type: string, description: "Update Revision registry value, 8 bytes in hex" }
+        board:
+          type: object
+          properties:
+            vendor: { type: string }
+            model: { type: string }
+        bios:
+          type: object
+          properties:
+            version: { type: string }
+            date: { type: string, format: date }
+        ram:
+          type: object
+          properties:
+            slots: { type: integer }
+            modules:
+              type: array
+              items:
+                type: object
+                properties:
+                  sizeGB: { type: number }
+                  speed: { type: integer }
+                  configured: { type: integer }
+                  locator: { type: string, example: DIMM_A2 }
+                  bank: { type: string }
+                  part: { type: string, example: KF436C18BB/16 }
+                  type: { type: integer, description: "SMBIOS memory type: 26 = DDR4, 34 = DDR5" }
+        gpus:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              driver: { type: string }
+              driverDate: { type: string, format: date }
+              pcie:
+                type: object
+                properties:
+                  CurrentLinkWidth: { type: integer }
+                  MaxLinkWidth: { type: integer }
+                  CurrentLinkSpeed: { type: integer }
+                  MaxLinkSpeed: { type: integer }
+        displays:
+          type: array
+          items:
+            type: object
+            properties:
+              adapter: { type: string }
+              primary: { type: boolean }
+              w: { type: integer }
+              h: { type: integer }
+              hz: { type: integer }
+              maxHzAtRes: { type: integer }
+              edid: { type: string, format: byte, description: "EDID base block, serial numbers removed" }
+        disks:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              media: { type: string, example: SSD }
+              bus: { type: string, example: NVMe }
+              system: { type: boolean }
+              health: { type: string }
+              wear: { type: integer, nullable: true }
+              temp: { type: integer, nullable: true }
+        power:
+          type: object
+          properties:
+            scheme: { type: string, format: uuid }
+        security:
+          type: object
+          properties:
+            hvci: { type: boolean }
+    CreateReportResponse:
+      type: object
+      required: [id, url, score, verdict, findings, expires_at]
+      properties:
+        id: { type: string, example: 1u4Uclvkox5Y }
+        url: { type: string, format: uri }
+        score: { type: integer, minimum: 5, maximum: 100 }
+        verdict: { type: string }
+        findings: { type: integer }
+        expires_at: { type: string, format: date-time }
+    ReportResponse:
+      type: object
+      required: [id, url, created_at, expires_at, report, analysis]
+      properties:
+        id: { type: string }
+        url: { type: string, format: uri }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        report: { $ref: "#/components/schemas/Report" }
+        analysis: { $ref: "#/components/schemas/Analysis" }
+    Analysis:
+      type: object
+      properties:
+        score: { type: integer }
+        verdict: { type: string }
+        summary: { type: string }
+        counts:
+          type: object
+          additionalProperties: { type: integer }
+        findings:
+          type: array
+          items: { $ref: "#/components/schemas/Finding" }
+        passed:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { type: string }
+              detail: { type: string }
+        notes:
+          type: array
+          items: { type: string }
+        specs:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              value: { type: string }
+        laptop: { type: boolean }
+    Finding:
+      type: object
+      properties:
+        id: { type: string, example: xmp }
+        severity: { type: string, enum: [critical, gain, upgrade, tip] }
+        title: { type: string }
+        impact: { type: string }
+        why: { type: string }
+        steps:
+          type: array
+          items: { type: string }
+        vendor: { type: string }
+        article: { type: string, description: "Knowledge base slug: /kb/{article}" }
