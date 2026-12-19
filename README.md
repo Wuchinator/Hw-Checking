@@ -1,5 +1,7 @@
 # HardCheck
 
+**Демо:** https://hw-checking.onrender.com
+
 [![CI](https://github.com/Wuchinator/Hw-Checking/actions/workflows/ci.yml/badge.svg)](https://github.com/Wuchinator/Hw-Checking/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24-00ADD8?logo=go)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
