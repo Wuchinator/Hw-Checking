@@ -1,0 +1,19 @@
+services:
+  hardcheck:
+    build:
+      context: .
+      args:
+        SERVER_URL: ${HC_BASE_URL:-http://localhost:8080}
+    image: hardcheck:latest
+    ports:
+      - "8080:8080"
+    environment:
+      HC_BASE_URL: ${HC_BASE_URL:-http://localhost:8080}
+      HC_REPORT_TTL: ${HC_REPORT_TTL:-30d}
+      HC_TRUST_PROXY: ${HC_TRUST_PROXY:-false}
+    volumes:
+      - hardcheck-data:/data
+    restart: unless-stopped
+
+volumes:
+  hardcheck-data:
