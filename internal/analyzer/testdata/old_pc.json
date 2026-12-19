@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "tool": "hardcheck-ps/1.0",
+  "created": "2026-12-18 12:00",
+  "admin": false,
+  "system": {
+    "vendor": "To Be Filled By O.E.M.",
+    "model": "To Be Filled By O.E.M.",
+    "laptop": false
+  },
+  "os": {
+    "name": "Microsoft Windows 10 Home",
+    "build": 19045,
+    "version": "10.0.19045"
+  },
+  "cpu": {
+    "name": "Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz",
+    "vendor": "GenuineIntel",
+    "cores": 4,
+    "threads": 8
+  },
+  "board": {
+    "vendor": "ASRock",
+    "model": "H410M-HDV"
+  },
+  "bios": {
+    "vendor": "American Megatrends Inc.",
+    "version": "P1.60",
+    "date": "2020-11-12"
+  },
+  "ram": {
+    "slots": 2,
+    "totalGB": 7.9,
+    "modules": {
+      "sizeGB": 8,
+      "speed": 2666,
+      "configured": 2666,
+      "locator": "DIMM 0",
+      "bank": "BANK 0",
+      "vendor": "Kingston",
+      "part": "KVR26N19S8/8",
+      "type": 26,
+      "formFactor": 8
+    }
+  },
+  "gpus": {
+    "name": "Microsoft Basic Display Adapter",
+    "vendor": "(Standard display types)",
+    "driver": "10.0.19041.3636",
+    "driverDate": "2006-06-21",
+    "curW": 1920,
+    "curH": 1080,
+    "curHz": 60,
+    "pcie": {}
+  },
+  "displays": [],
+  "disks": [
+    {
+      "name": "WDC WD10EZEX-08WN4A0",
+      "media": 3,
+      "bus": 11,
+      "sizeGB": 932,
+      "health": 0,
+      "system": true,
+      "wear": null,
+      "temp": null,
+      "hours": null
+    }
+  ],
+  "sysDrive": {
+    "letter": "C:",
+    "sizeGB": 931,
+    "freeGB": 11.2
+  },
+  "power": {
+    "scheme": "a1841308-3541-4fab-bc81-f71556f20b4a"
+  },
+  "security": {
+    "vbs": 0,
+    "hvci": false
+  }
+}

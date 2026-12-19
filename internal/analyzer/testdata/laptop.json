@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "tool": "hardcheck-ps/1.0",
+  "created": "2026-12-18 12:00",
+  "admin": true,
+  "system": {
+    "vendor": "LENOVO",
+    "model": "82JW",
+    "laptop": true
+  },
+  "os": {
+    "name": "Microsoft Windows 11 Pro",
+    "build": 26100,
+    "version": "10.0.26100"
+  },
+  "cpu": {
+    "name": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "vendor": "AuthenticAMD",
+    "cores": 8,
+    "threads": 16
+  },
+  "board": {
+    "vendor": "Micro-Star International Co., Ltd.",
+    "model": "MAG B760 TOMAHAWK WIFI DDR4 (MS-7D91)"
+  },
+  "bios": {
+    "vendor": "LENOVO",
+    "version": "HHCN31WW",
+    "date": "2024-05-20"
+  },
+  "ram": {
+    "slots": 2,
+    "totalGB": 31.8,
+    "modules": [
+      {
+        "sizeGB": 16,
+        "speed": 3200,
+        "configured": 3200,
+        "locator": "DIMM 0",
+        "bank": "P0 CHANNEL A",
+        "vendor": "Kingston",
+        "part": "M471A1K43DB1-CWE",
+        "type": 26,
+        "formFactor": 12
+      },
+      {
+        "sizeGB": 16,
+        "speed": 3200,
+        "configured": 3200,
+        "locator": "DIMM 0",
+        "bank": "P0 CHANNEL B",
+        "vendor": "Kingston",
+        "part": "M471A1K43DB1-CWE",
+        "type": 26,
+        "formFactor": 12
+      }
+    ]
+  },
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "vendor": "NVIDIA",
+      "driver": "32.0.15.6614",
+      "driverDate": "2026-10-01",
+      "pnp": "PCI\\VEN_10DE&DEV_2783",
+      "vramGB": 12,
+      "curW": 2560,
+      "curH": 1440,
+      "curHz": 60,
+      "pcie": {
+        "CurrentLinkWidth": 8,
+        "MaxLinkWidth": 16,
+        "CurrentLinkSpeed": 1,
+        "MaxLinkSpeed": 4
+      }
+    },
+    {
+      "name": "AMD Radeon(TM) Graphics",
+      "vendor": "Intel Corporation",
+      "driver": "31.0.101.4502",
+      "driverDate": "2023-06-14",
+      "pnp": "PCI\\VEN_8086&DEV_A780",
+      "vramGB": null,
+      "curW": null,
+      "curH": null,
+      "curHz": null,
+      "pcie": {}
+    }
+  ],
+  "displays": [
+    {
+      "adapter": "AMD Radeon(TM) Graphics",
+      "primary": true,
+      "w": 2560,
+      "h": 1440,
+      "hz": 60,
+      "maxHzAtRes": 165,
+      "maxHz": 165,
+      "maxW": 2560,
+      "maxH": 1440,
+      "monitor": "Generic PnP Monitor",
+      "pnp": "DISPLAY\\GSM5B7F",
+      "edid": "AP///////wAebX9bAAAAAAEgAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVl4AoKCgKVAwIDUAVVAhAAAaAAAA/QAwpR7mPAogICAgICAgAAAA/ABMRyBVTFRSQUdFQVIKAAAAEAAAAAAAAAAAAAAAAAAAAJ0="
+    }
+  ],
+  "disks": [
+    {
+      "name": "Samsung SSD 980 PRO 1TB",
+      "media": "SSD",
+      "bus": "NVMe",
+      "sizeGB": 932,
+      "health": "Healthy",
+      "system": true,
+      "wear": 6,
+      "temp": 44,
+      "hours": 5210
+    },
+    {
+      "name": "ST2000DM008-2FR102",
+      "media": "HDD",
+      "bus": "SATA",
+      "sizeGB": 1863,
+      "health": "Healthy",
+      "system": false,
+      "wear": null,
+      "temp": 36,
+      "hours": 14890
+    }
+  ],
+  "sysDrive": {
+    "letter": "C:",
+    "sizeGB": 931,
+    "freeGB": 214.6
+  },
+  "power": {
+    "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e"
+  },
+  "security": {
+    "vbs": 2,
+    "hvci": false
+  }
+}
