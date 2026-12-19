@@ -1,5 +1,5 @@
 & {
-# HardCheck collector - https://github.com/hardcheck-dev/hardcheck
+# HardCheck collector - https://github.com/Wuchinator/Hw-Checking
 # Reads hardware info and settings. Does NOT collect serial numbers, user names, files or network data.
 # Output: JSON report -> uploaded to the HardCheck server (when served by it) and saved to
 # Desktop\hardcheck-report.json (or $env:HC_OUT). If the upload fails, the report is copied to the clipboard.

@@ -6,12 +6,12 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/middleware"
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/pages"
-	v1 "github.com/hardcheck-dev/hardcheck/internal/controller/http/v1"
-	"github.com/hardcheck-dev/hardcheck/internal/kb"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
-	"github.com/hardcheck-dev/hardcheck/web"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/middleware"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/pages"
+	v1 "github.com/Wuchinator/Hw-Checking/internal/controller/http/v1"
+	"github.com/Wuchinator/Hw-Checking/internal/kb"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/web"
 )
 
 // Config is what the HTTP layer needs from the app configuration.

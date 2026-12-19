@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 var reGenericMonitor = regexp.MustCompile(`(?i)generic|pnp|универсальный`)

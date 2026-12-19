@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 func load(t *testing.T, name string) entity.Report {

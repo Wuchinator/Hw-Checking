@@ -9,9 +9,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/middleware"
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/middleware"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 // Handler serves /api/v1.

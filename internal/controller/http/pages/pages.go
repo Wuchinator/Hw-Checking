@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/analyzer"
-	"github.com/hardcheck-dev/hardcheck/internal/collector"
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/middleware"
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/internal/kb"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/analyzer"
+	"github.com/Wuchinator/Hw-Checking/internal/collector"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/middleware"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/kb"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 // AgentFile is the Windows agent binary name looked up in the downloads dir.

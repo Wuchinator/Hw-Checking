@@ -1,0 +1,13 @@
+# Render Blueprint: New -> Blueprint -> this repository.
+services:
+  - type: web
+    name: hw-checking
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: HC_TRUST_PROXY
+        value: "true"

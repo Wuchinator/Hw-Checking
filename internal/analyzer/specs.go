@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 var rePlaceholderVendor = regexp.MustCompile(`(?i)to be filled|system manufacturer|default string`)

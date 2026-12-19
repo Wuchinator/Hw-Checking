@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/config"
+	"github.com/Wuchinator/Hw-Checking/internal/config"
 )
 
 type syncBuffer struct {

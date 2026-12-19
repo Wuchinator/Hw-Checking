@@ -12,7 +12,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // pageNames are the templates in web/templates; each is parsed together with

@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // Analyzer runs all checks over a report.

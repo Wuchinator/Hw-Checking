@@ -12,7 +12,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/hardcheck-dev/hardcheck/internal/agent"
+	"github.com/Wuchinator/Hw-Checking/internal/agent"
 )
 
 // serverURL is baked in at build time.

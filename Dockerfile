@@ -11,7 +11,7 @@ ARG VERSION=dev
 # Public URL of the server: baked into the Windows agent so it knows where to upload.
 ARG SERVER_URL=http://localhost:8080
 RUN CGO_ENABLED=0 go build -trimpath \
-      -ldflags "-s -w -X github.com/hardcheck-dev/hardcheck/internal/app.Version=${VERSION}" \
+      -ldflags "-s -w -X github.com/Wuchinator/Hw-Checking/internal/app.Version=${VERSION}" \
       -o /out/hardcheck-server ./cmd/server \
  && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath \
       -ldflags "-s -w -X main.serverURL=${SERVER_URL}" \

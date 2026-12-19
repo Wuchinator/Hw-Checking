@@ -6,7 +6,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // ReportRepo stores reports. Implementations: repo/filestore, repo/memory.

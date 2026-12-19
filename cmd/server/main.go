@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/app"
-	"github.com/hardcheck-dev/hardcheck/internal/config"
-	"github.com/hardcheck-dev/hardcheck/pkg/logger"
+	"github.com/Wuchinator/Hw-Checking/internal/app"
+	"github.com/Wuchinator/Hw-Checking/internal/config"
+	"github.com/Wuchinator/Hw-Checking/pkg/logger"
 )
 
 func main() { os.Exit(run()) }

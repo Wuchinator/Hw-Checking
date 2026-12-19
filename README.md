@@ -1,6 +1,6 @@
 # HardCheck
 
-[![CI](https://github.com/hardcheck-dev/hardcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/hardcheck-dev/hardcheck/actions/workflows/ci.yml)
+[![CI](https://github.com/Wuchinator/Hw-Checking/actions/workflows/ci.yml/badge.svg)](https://github.com/Wuchinator/Hw-Checking/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24-00ADD8?logo=go)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
@@ -59,6 +59,14 @@ flowchart LR
 Нужен Go 1.24+. Внешних зависимостей нет.
 
 ```bash
+git clone https://github.com/Wuchinator/Hw-Checking.git
+cd Hw-Checking
+go run ./cmd/server   # сервер на http://localhost:8080
+```
+
+Через `make` (Linux/macOS):
+
+```bash
 make run          # сервер на http://localhost:8080, хранилище в памяти
 make test         # тесты с -race
 make lint         # golangci-lint
@@ -72,6 +80,8 @@ HC_BASE_URL=https://hardcheck.example.com docker compose up -d --build
 ```
 
 Образ собирает сервер и Windows-агент с зашитым адресом сервера, данные хранятся в томе `/data`.
+
+Деплой на [Render](https://render.com): в репозитории есть [`render.yaml`](render.yaml), достаточно создать Blueprint из этого репозитория.
 
 ## Конфигурация
 

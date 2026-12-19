@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 func report(id string, created time.Time, ttl time.Duration) entity.StoredReport {

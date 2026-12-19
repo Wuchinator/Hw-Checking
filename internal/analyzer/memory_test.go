@@ -3,7 +3,7 @@ package analyzer
 import (
 	"testing"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 func TestPartSpeed(t *testing.T) {

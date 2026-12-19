@@ -48,4 +48,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/hardcheck-dev/hardcheck
+        - github.com/Wuchinator/Hw-Checking

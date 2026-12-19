@@ -8,18 +8,18 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/analyzer"
-	"github.com/hardcheck-dev/hardcheck/internal/config"
-	httpctrl "github.com/hardcheck-dev/hardcheck/internal/controller/http"
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/pages"
-	"github.com/hardcheck-dev/hardcheck/internal/kb"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/filestore"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/memory"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
-	"github.com/hardcheck-dev/hardcheck/pkg/httpserver"
+	"github.com/Wuchinator/Hw-Checking/internal/analyzer"
+	"github.com/Wuchinator/Hw-Checking/internal/config"
+	httpctrl "github.com/Wuchinator/Hw-Checking/internal/controller/http"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/pages"
+	"github.com/Wuchinator/Hw-Checking/internal/kb"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/filestore"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/memory"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/pkg/httpserver"
 )
 
-// Version is set at build time: -ldflags "-X github.com/hardcheck-dev/hardcheck/internal/app.Version=v1.0.0".
+// Version is set at build time: -ldflags "-X github.com/Wuchinator/Hw-Checking/internal/app.Version=v1.0.0".
 var Version = "dev"
 
 // Run starts the server and blocks until ctx is done or the server fails.

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/collector"
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/collector"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // Agent runs one check. Function fields are replaced in tests.

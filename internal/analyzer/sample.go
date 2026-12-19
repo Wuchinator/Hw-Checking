@@ -3,7 +3,7 @@ package analyzer
 import (
 	_ "embed"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // sampleJSON is a made-up gaming PC with the typical problems:

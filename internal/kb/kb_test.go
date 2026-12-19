@@ -4,8 +4,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/hardcheck-dev/hardcheck/internal/analyzer"
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/analyzer"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 func TestEmbeddedArticles(t *testing.T) {

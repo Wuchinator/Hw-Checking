@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/pkg/shortid"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/pkg/shortid"
 )
 
 // DefaultTTL is how long a report is kept.

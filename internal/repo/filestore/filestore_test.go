@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/filestore"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/repotest"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/filestore"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/repotest"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 func TestContract(t *testing.T) {

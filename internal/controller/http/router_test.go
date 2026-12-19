@@ -15,13 +15,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/analyzer"
-	httpctrl "github.com/hardcheck-dev/hardcheck/internal/controller/http"
-	"github.com/hardcheck-dev/hardcheck/internal/controller/http/pages"
-	v1 "github.com/hardcheck-dev/hardcheck/internal/controller/http/v1"
-	"github.com/hardcheck-dev/hardcheck/internal/kb"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/memory"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/analyzer"
+	httpctrl "github.com/Wuchinator/Hw-Checking/internal/controller/http"
+	"github.com/Wuchinator/Hw-Checking/internal/controller/http/pages"
+	v1 "github.com/Wuchinator/Hw-Checking/internal/controller/http/v1"
+	"github.com/Wuchinator/Hw-Checking/internal/kb"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/memory"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 func newServer(t *testing.T, mutate ...func(*httpctrl.Config)) *httptest.Server {

@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/analyzer"
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/memory"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/analyzer"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/memory"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 type clock struct{ t time.Time }

@@ -3,9 +3,9 @@ package memory_test
 import (
 	"testing"
 
-	"github.com/hardcheck-dev/hardcheck/internal/repo/memory"
-	"github.com/hardcheck-dev/hardcheck/internal/repo/repotest"
-	"github.com/hardcheck-dev/hardcheck/internal/usecase"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/memory"
+	"github.com/Wuchinator/Hw-Checking/internal/repo/repotest"
+	"github.com/Wuchinator/Hw-Checking/internal/usecase"
 )
 
 func TestContract(t *testing.T) {

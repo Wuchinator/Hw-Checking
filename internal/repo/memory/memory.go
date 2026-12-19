@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hardcheck-dev/hardcheck/internal/entity"
+	"github.com/Wuchinator/Hw-Checking/internal/entity"
 )
 
 // Repo keeps reports in a map. Safe for concurrent use.

@@ -1,5 +1,5 @@
 APP        := hardcheck
-MODULE     := github.com/hardcheck-dev/hardcheck
+MODULE     := github.com/Wuchinator/Hw-Checking
 VERSION    ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 SERVER_URL ?= http://localhost:8080
 BIN        := bin
